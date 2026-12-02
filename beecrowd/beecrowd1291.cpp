@@ -1,8 +1,6 @@
 #pragma GCC optimize("O3,unroll-loops")
 #include <cstdio>
 
-// principio da inclusao-exclusao
-
 #define PI 3.14159265358979323846
 #define SQRT_3 1.73205080756887719318
 
@@ -19,7 +17,7 @@ int main(){
         double area2 = a2*C2;
         double area3 = a2*C3;
 
-        printf("%.3f %.3f %.3f\n",area1,area2,area3); // muito mais rapido pra formatar
+        printf("%.3f %.3f %.3f\n",area1,area2,area3);
     }
 
     return 0;

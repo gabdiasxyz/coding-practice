@@ -5,7 +5,7 @@ int main(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int leds_per_digit[] = {6,2,5,5,4,5,6,3,7,6}; // indx = digito
+    int leds_per_digit[] = {6,2,5,5,4,5,6,3,7,6};
     
     int n;
     cin >> n;

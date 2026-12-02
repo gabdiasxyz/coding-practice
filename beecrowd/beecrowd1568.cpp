@@ -1,20 +1,20 @@
-// o numero de maneiras de escrever um numero pela soma de numeros consecutivos eh a qtt de seus divisores impares
-// a dificuldade desse daqui é o tamanho do numero, 9E^14
+// the number of odd divisors of a number N is equal to the number of divisors of N after removing all factors of 2 from it
+// the challenge is to find the number of odd divisors of N for 1 <= N <= 9e14, which is too large to factorize directly
+// we can use a sieve to precompute all primes up to sqrt(9e14)
 
 #include <bits/stdc++.h>
 using namespace std;
 
 typedef long long int64;
 
-const int MAXP = 10000000; // sieve ate sqrt(9e14)+1 ~ 1e7
+const int MAXP = 10000000; // sqrt(9e14)+1 ~ 1e7
 vector<int> primes;
-vector<char> is_prime; // vector<bool> is slow
+vector<char> is_prime;
 
 void sieve(){
     is_prime.assign(MAXP+1,true);
     is_prime[0] = is_prime[1] = false;
 
-    // remove even (except 2)
     for(int i=4;i<=MAXP;i+=2) is_prime[i] = false;
 
     for(int i=3;1LL*i*i<=MAXP;i+=2){
@@ -23,7 +23,7 @@ void sieve(){
         }
     }
 
-    primes.reserve(664579); // qtt de primos menores que 1e7; precomputado
+    primes.reserve(664579); // amount of primes up to 1e7 is 664579, precomputed
     primes.push_back(2);
 
     for(int i=3;i<=MAXP;i+=2){
@@ -32,7 +32,7 @@ void sieve(){
 }
 
 int64 divisors_odd(int64 n){
-    while(n%2==0) n >>= 1; // dividindo por 2, mas aproveitando o bitwise pq eh integer
+    while(n%2==0) n >>= 1; // dividing by 2, but taking advantage of bitwise operations since it's an integer
 
     int64 ans = 1;
     for(int p : primes){
@@ -48,7 +48,7 @@ int64 divisors_odd(int64 n){
         if(n==1) break;
     }
 
-    if(n>1) ans <<= 1; // resto é primo
+    if(n>1) ans <<= 1;
     return ans;
 }
 

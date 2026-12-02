@@ -31,7 +31,7 @@ int main(){
             if(i<n-rem_cents) fair_share = avg_cents;
             else fair_share = avg_cents+1;
 
-            if(expenses[i]>fair_share) positive_diff_sum += (expenses[i]-fair_share); // povo pao duro do krl
+            if(expenses[i]>fair_share) positive_diff_sum += (expenses[i]-fair_share);
         }
         
         double result = (double)positive_diff_sum/100.0;

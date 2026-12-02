@@ -1,8 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// ao inves de fazer do jeito chato de só usar std::max, vamos fazer de um jeito mais legal
-
 int my_abs(int n){
     if(n<0) return -n;
     return n;

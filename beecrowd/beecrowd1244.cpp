@@ -8,7 +8,7 @@ int main(){
     int test_cases;
     cin >> test_cases;
 
-    cin.ignore(); // consome o \n do input buffer
+    cin.ignore(); // ignore the newline after the number of test cases
 
     for(int i=0;i<test_cases;i++){
         string line;

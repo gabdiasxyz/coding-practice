@@ -3,7 +3,7 @@ using namespace std;
 
 typedef long long int64;
 
-// vamos pre computar alguns valores pq o codigo tava lento dms
+// precompute some values of phi(n) for small n using a sieve, and use them to compute phi(n) for larger n
 const int SIEVE_LIMIT = 50000;
 int64 phi[SIEVE_LIMIT+1];
 vector<int> primes;

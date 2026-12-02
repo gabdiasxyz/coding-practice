@@ -3,14 +3,14 @@ using namespace std;
 
 bool check(int N,int m){
     vector<int> regions(N);
-    iota(regions.begin(),regions.end(),1); // add o vetor 1,2,3,4 .. N
+    iota(regions.begin(),regions.end(),1); // add {1,2,...,N} to the vector
 
-    regions.erase(regions.begin()); // a qstao fala que a regiao 1 smp apaga primeiro
+    regions.erase(regions.begin()); // remove the first region, which is 1, because we want it to be the last one remaining
     int current_pos = 0;
     while(regions.size()>1){
         current_pos = (current_pos+m-1)%regions.size();
         regions.erase(regions.begin()+current_pos);
-    }
+    } // erase the m-th region in a circular manner until only one region remains
     return regions[0]==13;
 }
 

@@ -12,15 +12,14 @@ int main(){
         int end_row = end[1]-'1';
         int end_col = end[0]-'a';
 
-        // Breadth-First Search (BFS)
         queue<pair<int,int>> q;
-        // um vetor 2d pra marcar a distancia de uma celula para qlqr outra celula
+        // mark the distance from the starting position to each square on the chessboard
         vector<vector<int>> distance(8,vector<int>(8,-1));
 
         q.push({start_row,start_col});
-        distance[start_row][start_col] = 0; // distancia dele mesmo eh 0
+        distance[start_row][start_col] = 0; // distance to itself is 0
 
-        // todos os movimentos possiveis dum cavalo, em delta
+        // all movements of a knight in chess in delta
         int dr[] = {-2,-2,-1,-1,1,1,2,2};
         int dc[] = {-1,1,-2,2,-2,2,-1,1};
 

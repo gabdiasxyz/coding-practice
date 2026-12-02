@@ -10,8 +10,8 @@ struct segment {
 
 double distance(point p1, point p2){ return sqrt(pow(p1.x-p2.x,2)+pow(p1.y-p2.y,2)); }
 
-// orientacao da triplicie (p,q,r)
-// 0 -> colineares ; 1 -> horario ; 2 -> antihorario
+// orientation of ordered triplet (p,q,r)
+// 0 -> colinear ; 1 -> clockwise ; 2 -> counterclockwise
 int orientation(point p, point q, point r){
     double val = (q.y-p.y)*(r.x-q.x) - (q.x-p.x)*(r.y-q.y);
     if(abs(val)<1e-9) return 0;
@@ -32,10 +32,10 @@ bool intersects(segment s1, segment s2){
     int o3 = orientation(p2,q2,p1);
     int o4 = orientation(p2,q2,q1);
 
-    // caso geral -> eles se cruzam
+    // case general -> they intersect
     if(o1!=o2 && o3!=o4) return true;
 
-    // casos especiais de colinearidade
+    // special cases of collinearity
     if(o1==0 && on_segment(p2,s1)) return true;
     if(o2==0 && on_segment(q2,s1)) return true;
     if(o3==0 && on_segment(p1,s2)) return true;
@@ -82,7 +82,7 @@ int main(){
                     }
                 }
 
-                if(clear_path) adj[i][j] = adj[j][i] = distance(nodes[i],nodes[j]); //  ij = ji pra tornar o grafo nao direcional
+                if(clear_path) adj[i][j] = adj[j][i] = distance(nodes[i],nodes[j]); //  ij = ji to make it undirected
             }
         }
 
@@ -98,7 +98,7 @@ int main(){
             pq.pop();
 
             if(d>min_dist[u]) continue;
-            if(u==1) break; // chegou no final
+            if(u==1) break; // reach the finish point
             
             for(int v=0;v<num_nodes;v++){
                 if(adj[u][v]>=0 && min_dist[u]+adj[u][v]<min_dist[v]){

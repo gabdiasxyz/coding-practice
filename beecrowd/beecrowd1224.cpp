@@ -5,10 +5,9 @@ using namespace std;
 
 typedef long long int64;
 
-// no beecrowd1214 eu fiz um i/o rapido de int já, mas esse aqui inclui EOF e é bem mais robusto...
-// nao sei o que otimizar mais... acho que do 0.09 ao 0.00 dos amigos é ruido do beecrowd... ou ele sabe de algo que eu nao sei
+// tried to optimize this one to the maximum to get 1st place, didnt get it :/
 
-#define BUFFER 8*1024*1024 // 8mb de buffer
+#define BUFFER 8*1024*1024 // 8mb buffer
 char in_buffer[BUFFER];
 int buffer_ptr = 0;
 int buffer_len = 0;

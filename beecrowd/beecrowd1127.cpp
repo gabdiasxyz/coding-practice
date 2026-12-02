@@ -2,7 +2,7 @@
 using namespace std;
 
 
-// coverte uma nota pra sua posicao na escala
+// converts a note to its corresponding position in the chromatic scale
 int note_position(const string& note) {
     static map<string, int> note_map = {
         {"B#",0}, {"C",0},
@@ -21,7 +21,7 @@ int note_position(const string& note) {
     return note_map[note];
 }
 
-// preprocessamento pro KMP
+// preprocessing the pattern to create the longest prefix-suffix (LPS) array
 void computeLPS(const vector<int>& pattern,vector<int>& lps){
     int length = 0;
     lps[0] = 0;
@@ -41,7 +41,7 @@ void computeLPS(const vector<int>& pattern,vector<int>& lps){
     }
 }
 
-// Knurth-Morris-Pratt search -> checa se a 'pattern' existe no texto
+// Knurth-Morris-Pratt search
 bool KMPsearch(const vector<int>& text,const vector<int>& pattern){
     if(pattern.empty()) return true;
     if(text.size()<pattern.size()) return false;
@@ -86,8 +86,6 @@ int main(){
             continue;
         }
 
-        // os intervalos sao o numero de semitons pra ir pra proxima nota
-        // -> (next_notas - current_notas + 12)%12
         vector<int> song_intervals(M-1);
         for(int i=0;i<M-1;i++) song_intervals[i] = (song_notes[i+1]-song_notes[i]+12)%12;
         vector<int> snippet_intervals(T-1);

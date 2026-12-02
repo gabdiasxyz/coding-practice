@@ -2,30 +2,30 @@
 using namespace std;
 
 /*
-seja EV1 a vida do vampiro 1 e EV2 do vampiro 2
-S = EV1 + EV2 eh constante. o jogo termina qnd EV1<=0 ou EV2<=0
-seja p probabilidade V1 ganhar (AT/6) ; q probabilidade V2 ganhar ((6-AT)/6)
+let EV1 be the health of vampire 1 and EV2 be the health of vampire 2
+S = EV1 + EV2 is constant. The game ends when EV1<=0 or EV2<=0
+let p be the probability of V1 winning (AT/6) ; q be the probability of V2 winning ((6-AT)/6)
 
-caso 1: p==q (AT==3)
-jogo justo -> P(V1) = EV1/S
+case 1: p==q (AT==3)
+fair game -> P(V1) = EV1/S
 
-caso 2: p!=q
-a gnt precisa achar a qntt de jogadas pra V1 ganhar e o total de jogadas do jogo.
-os estados do jogo sao EV1, EV1 +- D, EV1 +- 2D ...
-seja r = q/p
-    1. encontrar o primeiro estado > 0 -> t = (EV1-1)%D + 1
-    2. encontrar a qtt de estados 'm' de t ate S
-    ---> indice k = (EV1-t)/D + 1
-o numero total eh N=m+1, e a 'posicao inicial' eh k -> P(V1) = (1-r^k)/(1-r^N)
+case 2: p!=q
+we need to find the number of moves for V1 to win and the total number of moves in the game.
+the states of the game are EV1, EV1 +- D, EV1 +- 2D ...
+let r = q/p
+    1. find the first state > 0 -> t = (EV1-1)%D + 1
+    2. find the number of states 'm' from t to S
+    ---> index k = (EV1-t)/D + 1
+the total number is N=m+1, and the 'initial position' is k -> P(V1) = (1-r^k)/(1-r^N)
 */
 
-// pra nao usar o std::pow, que usa logs... a gnt pode fazer isso pq exp eh inteiro
+// to not use std::pow, which uses logs... we can do this because the exponent is an integer
 double fast_pow(double base,int exp){
     double res = 1.0;
     while(exp>0){
-        if(exp&1) res *= base; // se o bit eh 1 multiplica a base
+        if(exp&1) res *= base; // if bit is 1 multiply the base
         base *= base;
-        exp >>= 1; // proximo bit
+        exp >>= 1; // next bit
     }
     return res;
 }
@@ -48,7 +48,7 @@ int main(){
 
         int t = (i_ev1-1)%i_d+1; // (t>0)
 
-        // numero de estados m tq t,t+D,...,t+(m-1)D < s
+        // we need to find the number of states from t to S
         int m = 0;
         /*int curr = t;
         while(curr<i_s){
@@ -61,10 +61,10 @@ int main(){
         int N = m+1;
 
         if(fabs(p-0.5)<1e-9){
-            // caso 1: at==3
+            // case 1: at==3
             ans = static_cast<double>(k)/static_cast<double>(N);
         }else{
-            // caso 2: at!=3
+            // case 2: at!=3
             double q = 1.0-p;
             double r = q/p;
 

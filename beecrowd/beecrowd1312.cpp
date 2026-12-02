@@ -15,7 +15,6 @@ int main() {
             for(int j=0;j<=i;j++) cin >> values[i][j];
         }
 
-        // criar a representação 'diagonalizada' do triangulo
         vector<vector<int64>> tilted(N);
         for(int c=0;c<N;c++){
             tilted[c].resize(N-c);
@@ -23,7 +22,6 @@ int main() {
         }
 
         int64 max_prize = 0;
-        // +prev_S armazena S em (i-1)
         vector<int64> prev_S;
 
         for(int c=0;c<N;c++){

@@ -14,8 +14,8 @@ int main(){
         total += distance;
         count++;
 
-        // qnd lemos com >>, o \n fica no input buffer
-        // a gente tem que ignorar ele pq se nao a proxima call do getline vai ler uma linha vazia
+        // when we read a number, we need to ignore the rest of the line, 
+        // because the next call to getline will read an empty line
         cin.ignore(numeric_limits<streamsize>::max(),'\n');
     }
 

@@ -2,13 +2,13 @@
 #include <cctype>
 using namespace std;
 
-char buffer[8*1024*1024]; // buffer de 8mb
+char buffer[8*1024*1024]; // 8mb buffer
 char* ptr = buffer;
 
 inline int read_int(){
     int num = 0;
-    while(!isdigit(*ptr)) ptr++; // pula nao numericos
-    while(isdigit(*ptr)){ // construindo o numero
+    while(!isdigit(*ptr)) ptr++; // skip non-digit characters
+    while(isdigit(*ptr)){ // build the number
         num = num*10+(*ptr-'0');
         ptr++;
     }
@@ -23,7 +23,7 @@ int main(){
     while(C--){
         int N = read_int();
 
-        int grades[1001]; // no enunciado fala 0 <= N <= 1000
+        int grades[1001];
         double sum = 0.0;
 
         for(int i=0;i<N;i++){

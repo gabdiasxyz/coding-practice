@@ -12,7 +12,6 @@ struct point {
     int64 val;
 };
 
-// node da KD-tree
 struct node {
     point pt;
     int64 subtree_gcd;
@@ -28,8 +27,7 @@ struct node {
     }
 };
 
-// usar pool fixa por causa de memory leaks
-const int MAX_NODES = 200005; // max Q eh 10^5, multiplicado por 2 por q sao 2 arvores
+const int MAX_NODES = 200005; // max Q is 10^5, but we can have up to 2*Q nodes in the tree (one for even and one for odd)
 node node_pool[MAX_NODES];
 int node_idx;
 node* new_node(point p){

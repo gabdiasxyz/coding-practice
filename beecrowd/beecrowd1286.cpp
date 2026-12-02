@@ -1,8 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// 0/1 knapsack problem
-
 struct order {
     int time;
     int pizzas;

@@ -5,11 +5,11 @@ int main(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    set<string> distinct_words; // o set os elementos sao sorted+unique
+    set<string> distinct_words;
     string line;
 
     while(getline(cin,line)){
-        // substituir tds as palavras nao alpha por espaço
+        // substitute non-alphabetic characters with spaces
         for(char &c : line){
             if(!isalpha(static_cast<unsigned char>(c))) c = ' ';
         }

@@ -13,7 +13,7 @@ struct stone {
 bool is_trip_possible(int max_leap,int D, const vector<stone>& all_stones){
     vector<bool> used(all_stones.size(),false);
 
-    // caminho 0 -> D
+    // path 0 -> D
     int current_pos = 0;
     while(current_pos<D){
         int next_pos = -1;
@@ -28,12 +28,12 @@ bool is_trip_possible(int max_leap,int D, const vector<stone>& all_stones){
             }
         }
 
-        if(next_pos==-1) return false; // o sapo tá preso :(
+        if(next_pos==-1) return false; // the frog is stuck :(
         current_pos = next_pos;
         if(all_stones[stone_idx].type=='S') used[stone_idx] = true;
     }
 
-    // caminho D -> 0
+    // path D -> 0
     current_pos = D;
     while(current_pos>0){
         int next_pos = D+1;
@@ -44,7 +44,7 @@ bool is_trip_possible(int max_leap,int D, const vector<stone>& all_stones){
             }
         }
 
-        if(next_pos==D+1) return false; // o sapo tá preso dnv :(
+        if(next_pos==D+1) return false; // the frog is stuck :(
         current_pos = next_pos;
     }
 
@@ -56,7 +56,7 @@ void solve_case(int case_num){
     cin >> N >> D;
 
     vector<stone> stones;
-    // tratar as margens como duas pedras grandes no começo e no fim
+    // treat the margins as two large stones at the beginning and end
     stones.push_back({0,'B'});
     stones.push_back({D,'B'});
 
@@ -67,7 +67,8 @@ void solve_case(int case_num){
         stones.push_back({pos,type});
     }
 
-    sort(stones.begin(),stones.end()); // da pra fzr isso porque tem o operator> na struct
+    // we can do this because the frog can only jump forward
+    sort(stones.begin(),stones.end());
 
     // binary search
     int low = 1, high = D, ans = D;

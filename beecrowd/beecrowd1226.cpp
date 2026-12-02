@@ -3,14 +3,14 @@ using namespace std;
 
 typedef unsigned long long uint64;
 
-uint64 memo[20][11][2][2]; // memoização dimensão posição/prev_digito/eh_restrita/leading_zero
+uint64 memo[20][11][2][2];
 string S;
 
 uint64 lucky_numbers(int pos,int prev_digit,bool restricted,bool is_start){
-    // caso base: se todas as posicoes sao preenchidas, encontramos um numero de sorte
+    // base case: if we reached the end of the number, we found a valid lucky number
     if(pos==S.length()) return 1;
 
-    // se esse estado foi feito antes, retorna o valor
+    // if this state has been reached before, return the memoized value
     if(memo[pos][prev_digit][restricted][is_start] != -1) return memo[pos][prev_digit][restricted][is_start];
 
     uint64 ans = 0;
@@ -24,7 +24,7 @@ uint64 lucky_numbers(int pos,int prev_digit,bool restricted,bool is_start){
                              restricted && (digit==upper_bound),
                              is_start || (digit>0));
     }
-    return memo[pos][prev_digit][restricted][is_start] = ans; // memoiza o valor e retorna ele
+    return memo[pos][prev_digit][restricted][is_start] = ans;
 }
 
 uint64 solve(uint64 n){
@@ -42,16 +42,16 @@ int main(){
         uint64 low = 1, high = 18000000000000000000ULL, ans = 0;
         while(low<=high){
             uint64 mid = low+(high-low)/2;
-            if(mid==0){ // protecao, mas acho que nao devia acontecer...
+            if(mid==0){
                 low = 1;
                 continue;
             }
 
-            uint64 lucky_floors = solve(mid)-1; // -1 pra descontar 0
+            uint64 lucky_floors = solve(mid)-1;
             
             if(lucky_floors>=N){
-                ans = mid; // potencial resposta
-                if(mid==0) break; // protecao contra underflow
+                ans = mid; // potential answer
+                if(mid==0) break; // overflow protection
                 high = mid-1;
             }else low = mid+1;
         }

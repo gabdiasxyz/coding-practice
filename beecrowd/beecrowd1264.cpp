@@ -18,8 +18,8 @@ int mod(const char *s, int base){
 }
 
 int main(){
-    char s[1100]; // 1024 digitos + sign + \n
-    while(scanf("%s",s)==1){ // nao precisa do &, pq eh uma array, entao é um input em &s[0], &s[1], ...
+    char s[1100]; // 1024 digits + sign + \n
+    while(scanf("%s",s)==1){ // &s[0], &s[1], ...
         int maxv = 0;
         for(int i=0;s[i];i++){
             if(s[i]!='-') maxv = max(maxv,value(s[i]));

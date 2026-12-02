@@ -14,11 +14,13 @@ int main(){
         for(int id=0;id<N;id++){
             int prev_id = (id+N-1)%N;
             int next_id = (id+1)%N;
-
+            
+            // get the current, previous, and next samples
             int current_sample = h[id];
             int prev_sample = h[prev_id];
             int next_sample = h[next_id];
 
+            // check if the current sample is a local maximum or minimum
             bool is_local_max = (current_sample>prev_sample && current_sample>next_sample);
             bool is_local_min = (current_sample<prev_sample && current_sample<next_sample);
 

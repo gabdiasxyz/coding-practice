@@ -4,9 +4,8 @@ using namespace std;
 int main(){
     double R,H,V,G;
     while(scanf("%lf %lf %lf %lf",&R,&H,&V,&G)==4){
-        // formula para x_max de um projetil lançado de altura h com vel inicial v e grav g
-        // x_max = (V/G)*sqrt(V*V + 2.0*G*H);
-        // elevar ao quadrado pra nao usar sqrt:
+        // the formula for the maximum horizontal distance of a projectile is:
+        // x_max = (V/G)*sqrt(V*V + 2.0*G*H)
 
         double v_sq = V*V;
         double r_sq = R*R;

@@ -7,10 +7,10 @@ struct node{
     node *right;
 
     node(int k) : key(k),left(nullptr),right(nullptr) {}
-    node() : key(0),left(nullptr),right(nullptr) {} // pro vector<node> funcionar
+    node() : key(0),left(nullptr),right(nullptr) {}
 };
 
-// usar node_pool pra otimizar o insert, e nao precisar de free_tree
+// use node_pool to optimize memory allocation
 void insert(node* &root,int key,vector<node>& node_pool,int& node_idx){
     if(root==nullptr){
         node_pool[node_idx].key = key;

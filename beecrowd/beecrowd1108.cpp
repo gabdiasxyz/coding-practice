@@ -14,7 +14,7 @@ int64 masks[2000];
 int64 pruned[2000];
 int counts[2000];
 
-inline int popcount(int64 n){ // super fast bit counting
+inline int popcount(int64 n){ // super fast bit counting, https://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetParallel
     n = n-((n>>1)&0x5555555555555555LL);
     n = (n&0x3333333333333333LL)+((n>>2)&0x3333333333333333LL);
     return (int)((((n+(n>>4))&0x0F0F0F0F0F0F0F0FLL)*0x0101010101010101LL)>>56);

@@ -8,7 +8,7 @@ int main(){
     int n;
     cin >> n;
     string line;
-    getline(cin,line); // consome o \n
+    getline(cin,line);
 
     while(n--){
         getline(cin,line);

@@ -58,9 +58,9 @@ int main(){
             int64 A = known[a], B = known[b];
             f_min[a] = f_max[a] = A;
             f_min[b] = f_max[b] = B;
-            if(A<=B){ // nao decrescente
+            if(A<=B){
                 for(int64 i=a+1;i<b;++i) { f_min[i] = A; f_max[i] = B; }
-            } else { // nao crescente
+            } else {
                 for(int64 i=a+1;i<b;++i) { f_min[i] = B; f_max[i] = A; }
             }
         }
@@ -104,7 +104,6 @@ int main(){
             if(A<=B){
                 for(int64 i=b-1;i>=a+1 && delta>0;i--){
                     int w = weight(i,n);
-                    // a capacidade eh limitada pelo vizinho da direita.
                     int64 cap = f[i+1]-f[i];
                     if(cap<=0) continue;
                     
@@ -122,7 +121,7 @@ int main(){
                 int64 current_segment_sum = 0;
                 for (int64 i = a+1;i<b;++i) current_segment_sum += f[i];
 
-                int64 max_segment_sum = k*A; // f[i] pode ser no max A
+                int64 max_segment_sum = k*A; // f[i] <= A for all i in (a,b)
 
                 int64 sum_capacity = max_segment_sum-current_segment_sum;
                 int64 delta_capacity = sum_capacity*2;
@@ -136,7 +135,7 @@ int main(){
                 int64 rem = sum_to_add%k;
 
                 for (int64 i=a+1;i<b;++i) f[i] += avg;
-                // manter f[i] >= f[i+1]
+                // keep f[i] >= f[i+1]
                 for (int64 i=0;i<rem;++i) f[a+1+i]++;
                 delta -= delta_to_add;
             }
@@ -147,7 +146,6 @@ int main(){
             continue;
         }
 
-        // checagem de violacao
         bool violation = false;
         for(auto const& p : segs){
             int64 a = p.first, b = p.second;

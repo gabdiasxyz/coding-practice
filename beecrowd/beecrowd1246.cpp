@@ -8,8 +8,8 @@ int main(){
     int C,N;
     while(cin>>C>>N){
         vector<int> parking_lot(C,0);
-        map<int,int> car_positions; // placa -> posicao
-        map<int,int> car_lengths; // placa -> tamanho
+        map<int,int> car_positions;
+        map<int,int> car_lengths;
         
         int billing = 0;
         for(int i=0;i<N;i++){

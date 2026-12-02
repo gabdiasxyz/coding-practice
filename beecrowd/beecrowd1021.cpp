@@ -10,7 +10,7 @@ int main(){
     double n;
     cin >> n;
 
-    vector<int> notes = {10000,5000,2000,1000,500,200}; // em centavos
+    vector<int> notes = {10000,5000,2000,1000,500,200}; // cents
     vector<int> coins = {100,50,25,10,5,1};
 
     int64 total = round(n*100);

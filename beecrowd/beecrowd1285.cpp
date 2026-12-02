@@ -2,12 +2,12 @@
 using namespace std;
 
 bool repeated_digits(int n){
-    bool seen[10]; // marcar digitos 0-9
+    bool seen[10];
     memset(seen,0,sizeof(seen));
 
     while(n>0){
         int digit = n%10;
-        if(seen[digit]) return true; // repetido
+        if(seen[digit]) return true;
         seen[digit] = true;
         n = n/10;
     }
