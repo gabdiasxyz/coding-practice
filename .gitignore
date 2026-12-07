@@ -9,5 +9,6 @@ __pycache__/
 .vscode/
 
 to_submit/
-*_attempt.*
+*_attempt*
 *attempt.cpp
+leetcode/problems/all_problems.hpp

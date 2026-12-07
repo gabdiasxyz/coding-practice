@@ -7,25 +7,30 @@
 using namespace std;
 
 int main() {
-    can_place_flowers::Solution s1;
-    vector<int> flowerbed = {1, 0, 0, 0, 1};
-    bool can_place1 = s1.canPlaceFlowers(flowerbed, 1);
-    bool can_place2 = s1.canPlaceFlowers(flowerbed, 2);
+    increasing_triplet_subsequence::Solution s1;
+    vector<int> nums = {2,1,5,0,4,6};
+    bool result = s1.increasingTriplet(nums);
+    lc::io::printBool(result);
 
-    lc::io::printBool(can_place1);
-    lc::io::printBool(can_place2);
+    string_compression::Solution s2;
+    vector<char> chars = {'a','a','b','b','c','c','c'};
+    cout << s2.compress(chars) << endl;
 
-    reverse_vowels::Solution s2;
-    string str = "leetcode";
-    string reversed = s2.reverseVowels(str);
-    cout << reversed << endl;
+    move_zeroes::Solution s3;
+    vector<int> nums2 = {0,1,0,3,12};
+    s3.moveZeroes(nums2);
+    lc::io::printVector(nums2);
 
-    reverse_words::Solution s3;
-    string sentence = "the sky is blue";
-    string reversed_sentence = s3.reverseWords(sentence);
-    cout << reversed_sentence << endl;
+    is_subsequence::Solution s4;
+    string s = "abc", t = "ahbgdc";
+    bool result2 = s4.isSubsequence(s, t);
+    lc::io::printBool(result2);
 
-    product_except_self::Solution s4;
-    vector<int> nums = {1, 2, 3, 4};
-    lc::io::printVector(s4.productExceptSelf(nums));
+    container_with_most_water_oldattempt::Solution s5;
+    vector<int> height1 = {1,8,6,2,5,4,8,3,7};
+    cout << s5.maxArea(height1) << endl;
+
+    container_with_most_water::Solution s6;
+    vector<int> height2 = {1,8,6,2,5,4,8,3,7};
+    cout << s6.maxArea(height2) << endl;
 }
