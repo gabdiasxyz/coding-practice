@@ -6,5 +6,5 @@ Collection of programming exercises and solutions. Exercises are grouped by plat
 
 | Platform | Solutions | Languages |
 | --- | --- | --- |
-| [beecrowd](https://www.beecrowd.com.br/) | [`beecrowd/`](beecrowd/) | C++, Python |
+| [beecrowd](https://www.beecrowd.com.br/) | [`beecrowd/`](beecrowd/) | C++, Python, SQL |
 | [LeetCode](https://leetcode.com/) | [`leetcode/problems/`](leetcode/problems/) | C++ |
