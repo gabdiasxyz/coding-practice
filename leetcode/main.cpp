@@ -7,30 +7,15 @@
 using namespace std;
 
 int main() {
-    increasing_triplet_subsequence::Solution s1;
-    vector<int> nums = {2,1,5,0,4,6};
-    bool result = s1.increasingTriplet(nums);
-    lc::io::printBool(result);
+    max_number_of_k_sum_pairs::Solution s1;
+    vector<int> nums = {1,2,3,4};
+    cout << s1.maxOperations(nums, 5) << endl;
 
-    string_compression::Solution s2;
-    vector<char> chars = {'a','a','b','b','c','c','c'};
-    cout << s2.compress(chars) << endl;
+    maximum_number_of_vowels_in_a_substring_of_given_length::Solution s2;
+    string str = "abciiidef";
+    cout << s2.maxVowels(str, 3) << endl;
 
-    move_zeroes::Solution s3;
-    vector<int> nums2 = {0,1,0,3,12};
-    s3.moveZeroes(nums2);
-    lc::io::printVector(nums2);
-
-    is_subsequence::Solution s4;
-    string s = "abc", t = "ahbgdc";
-    bool result2 = s4.isSubsequence(s, t);
-    lc::io::printBool(result2);
-
-    container_with_most_water_oldattempt::Solution s5;
-    vector<int> height1 = {1,8,6,2,5,4,8,3,7};
-    cout << s5.maxArea(height1) << endl;
-
-    container_with_most_water::Solution s6;
-    vector<int> height2 = {1,8,6,2,5,4,8,3,7};
-    cout << s6.maxArea(height2) << endl;
+    max_consecutive_ones_3::Solution s3;
+    vector<int> nums2 = {1,1,1,0,0,0,1,1,1,1,0};
+    cout << s3.longestOnes(nums2, 2) << endl;
 }
