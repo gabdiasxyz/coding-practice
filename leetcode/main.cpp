@@ -7,15 +7,23 @@
 using namespace std;
 
 int main() {
-    max_number_of_k_sum_pairs::Solution s1;
-    vector<int> nums = {1,2,3,4};
-    cout << s1.maxOperations(nums, 5) << endl;
+    find_the_highest_altitude::Solution s1;
+    vector<int> gain = {-5,1,5,0,-7};
+    cout << s1.largestAltitude(gain) << endl;
 
-    maximum_number_of_vowels_in_a_substring_of_given_length::Solution s2;
-    string str = "abciiidef";
-    cout << s2.maxVowels(str, 3) << endl;
+    find_pivot_index::Solution s2;
+    vector<int> nums = {1,7,3,6,5,6};
+    cout << s2.pivotIndex(nums) << endl;
 
-    max_consecutive_ones_3::Solution s3;
-    vector<int> nums2 = {1,1,1,0,0,0,1,1,1,1,0};
-    cout << s3.longestOnes(nums2, 2) << endl;
+    difference_of_two_arrays::Solution s3;
+    vector<int> nums1 = {1,2,3};
+    vector<int> nums2 = {2,4,6};
+    vector<vector<int>> result = s3.findDifference(nums1, nums2);
+    for (const auto& vec : result) {
+        lc::io::printVector(vec);
+    }
+
+    unique_number_of_occurrences::Solution s4;
+    vector<int> arr = {1,2,2,1,1,3};
+    lc::io::printBool(s4.uniqueOccurrences(arr));
 }
