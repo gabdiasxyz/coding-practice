@@ -43,4 +43,24 @@ inline void printList(NodePtr head) {
     std::cout << "]\n";
 }
 
+template <typename Node>
+inline Node* makeList(std::initializer_list<int> vals) {
+    Node dummy;
+    Node* tail = &dummy;
+    for (int v : vals) {
+        tail->next = new Node(v);
+        tail = tail->next;
+    }
+    return dummy.next;
+}
+
+template <typename NodePtr>
+inline void freeList(NodePtr head) {
+    while (head != nullptr) {
+        NodePtr next = head->next;
+        delete head;
+        head = next;
+    }
+}
+
 }

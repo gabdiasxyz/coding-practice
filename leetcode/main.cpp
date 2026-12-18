@@ -7,19 +7,22 @@
 using namespace std;
 
 int main() {
-    equal_row_and_column_pairs::Solution s1;
-    vector<vector<int>> grid = {
-        {3, 2, 1},
-        {1, 7, 6},
-        {2, 7, 7}
-    };
-    cout << s1.equalPairs(grid) << endl;
+    number_of_recent_calls::RecentCounter* obj = new number_of_recent_calls::RecentCounter();
+    vector<int> calls = {1,100,3001,3002};
+    for(int t : calls) {
+        int param = obj->ping(t);
+        cout << param << endl;
+    }
+    delete obj;
 
-    asteroid_collision::Solution s2;
-    vector<int> asteroids = {3,5,-6,2,-1,4};
-    lc::io::printVector(s2.asteroidCollision(asteroids));
+    dota2_senate::Solution s1;
+    string senate = "RDD";
+    cout << s1.predictPartyVictory(senate) << endl;
 
-    decode_string::Solution s3;
-    string dcd = "2[abc]3[cd]ef";
-    cout << s3.decodeString(dcd) << endl;
+    namespace twin = maximum_twin_sum_of_linked_list;
+    using ListNode = twin::ListNode;
+    twin::Solution s2;
+    auto* head = lc::io::makeList<ListNode>({5,4,2,1});
+    cout << s2.pairSum(head) << endl;
+    lc::io::freeList(head);
 }
